@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP App - Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #62ec62; /* Light green background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .welcome-text {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .tools-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .tools-list li {
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            transition: all 0.3s ease;
+        }
+        
+        .tools-list li:hover {
+            background-color: #e8f5e9;
+            transform: translateX(5px);
+        }
+        
+        .tools-list a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 16px;
+            display: block;
+        }
+        
+        .tools-list li:not(:first-child) {
+            color: #666;
+            border-left-color: #ff9800;
+        }
+        
+        .tools-list li:last-child {
+            border-left-color: #f44336;
+        }
+        
+        .add-project-btn {
+            display: inline-block;
+            background-color: #02f1d2;
+            color: #1a1a2e;
+            padding: 12px 30px;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            border: 2px solid #02d9bc;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .add-project-btn:hover {
+            background-color: #02d9bc;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .add-project-btn i {
+            margin-right: 8px;
+        }
+
+        .info {
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard</h1>
+        <p class="welcome-text">My Projects</p>
+        
+        <ul class="tools-list">
+            <li><a href="/ner">Named Entity Recognition (NER)</a></li>
+            <li><a href="/portfolio"><span style="color: #ff9800;">Portfolio</span></a></li>
+            <li><span>Abuse Detection</span></li>
+        </ul>
+        <p class="info">Explore various porject of students</p>
+        <br>
+        <br>
+        
+        <a href="/addproject" class="add-project-btn">
+            <i class="fas fa-plus-circle"></i> Add New Project
+        </a>
+    </div>
+</body>
+</html>

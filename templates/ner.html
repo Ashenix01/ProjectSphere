@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NER - Named Entity Recognition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5e451; /* Light yellow background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgb(237, 240, 241);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .form-group, .nerResult {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #ffd54f; /* Yellow border */
+            border-radius: 6px;
+            font-size: 16px;
+            resize: vertical;
+            background-color: #fffde7; /* Very light yellow background for textarea */
+        }
+        
+        textarea:focus {
+            border-color: #ffb300; /* Darker yellow on focus */
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 183, 0, 0.2);
+        }
+        
+        input[type="submit"] {
+            padding: 12px 30px;
+            background-color: #ffb300; /* Yellow button */
+            color: #333;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        input[type="submit"]:hover {
+            background-color: #ffa000; /* Darker yellow on hover */
+        }
+        
+        .info {
+            margin-top: 15px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Named Entity Recognition</h1>
+        
+        <form action="/perform_ner" method="post">
+            <div class="form-group">
+                <label>Type your text here</label>
+                
+                <textarea name="ner_text" placeholder="Enter text to analyze for named entities...">{% if flag %}{{textInput}}{% endif %}</textarea>
+                
+            </div>
+            {% if flag %}
+            <div class="nerResult">
+                <label>NER Output</label>
+                <textarea class="show_ner" readonly>{{ result }}</textarea>
+            </div>
+            {% endif %}
+            
+            <input type="submit" value="Perform NER">
+        </form>
+        
+        <p class="info">Identify people, organizations, locations, and more in your text</p>
+    </div>
+</body>
+</html>

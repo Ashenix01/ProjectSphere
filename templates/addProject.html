@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Project | ProjectSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+        }
+        
+        /* Top Banner */
+        .top-banner {
+            background-color: #02f1d2;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 24px;
+            color: #1a1a2e;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .nav-links a {
+            margin-left: 15px;
+            color: #1a1a2e;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .page-header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            color: #666;
+        }
+        
+        /* Form Styles */
+        .project-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .section-title i {
+            color: #02f1d2;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        input[type="text"],
+        input[type="url"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #02f1d2;
+            box-shadow: 0 0 0 2px rgba(2, 241, 210, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        /* Tech Tags */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .tech-tag {
+            background-color: #e8f4f8;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .tech-tag i {
+            cursor: pointer;
+            color: #e74c3c;
+        }
+        
+        .add-tech {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .add-tech input {
+            flex: 1;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        /* Features */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .feature-item {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .feature-item input {
+            flex: 1;
+        }
+        
+        .btn-icon {
+            background: none;
+            border: none;
+            color: #4a90e2;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        /* Screenshot Upload */
+        .upload-area {
+            border: 2px dashed #02f1d2;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 10px;
+            background-color: #f8fdfc;
+        }
+        
+        .upload-area i {
+            font-size: 40px;
+            color: #02f1d2;
+            margin-bottom: 10px;
+        }
+        
+        /* Form Buttons */
+        .form-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: #02f1d2;
+            color: #1a1a2e;
+        }
+        
+        .btn-secondary {
+            background-color: #4a90e2;
+            color: white;
+        }
+        
+        .btn-cancel {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            transition: all 0.2s;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="logo-container">
+            <i class="fas fa-cube logo-icon"></i>
+            <a href="/" class="logo-text">ProjectSphere</a>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/">Home</a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="page-header">
+            <h1>Add New Project</h1>
+            <p>Fill in the details below to add your project to the portfolio</p>
+        </div>
+
+        <!-- Project Form -->
+        <form class="project-form" action="/add_project" method="POST">
+            <!-- Basic Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    <h2>Basic Information</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="project-title">Project Title <span class="required">*</span></label>
+                    <input type="text" id="project-title" name="title" required placeholder="Enter project name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="project-description">Description <span class="required">*</span></label>
+                    <textarea id="project-description" name="description" required placeholder="Describe your project..."></textarea>
+                    <div class="form-hint">Write a brief overview of what your project does</div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-category">Category <span class="required">*</span></label>
+                        <select id="project-category" name="category" required>
+                            <option value="">Select category</option>
+                            <option value="web">Web Application</option>
+                            <option value="mobile">Mobile App</option>
+                            <option value="desktop">Desktop Software</option>
+                            <option value="ai-ml">AI/ML Project</option>
+                            <option value="iot">IoT Project</option>
+                            <option value="game">Game Development</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-status">Project Status</label>
+                        <select id="project-status" name="status">
+                            <option value="completed">Completed</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="planning">Planning Phase</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Details -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-code"></i>
+                    <h2>Technical Details</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label>Technologies Used <span class="required">*</span></label>
+                    <div class="tech-tags" id="tech-tags-container">
+                        <!-- Tech tags will be added here dynamically -->
+                    </div>
+                    <div class="add-tech">
+                        <input type="text" id="tech-input" placeholder="Add technology (e.g., Python, React, Flask)">
+                        <button type="button" class="btn-small" onclick="addTechnology()">Add</button>
+                    </div>
+                    <input type="hidden" id="technologies" name="technologies">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="frontend">Frontend Technologies</label>
+                        <input type="text" id="frontend" name="frontend" placeholder="HTML, CSS, JavaScript, React">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="backend">Backend Technologies</label>
+                        <input type="text" id="backend" name="backend" placeholder="Python, Flask, Node.js">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="database">Database</label>
+                    <input type="text" id="database" name="database" placeholder="MySQL, MongoDB, JSON">
+                </div>
+            </div>
+
+            <!-- Project Links -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-link"></i>
+                    <h2>Project Links</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="github-link">GitHub Repository URL</label>
+                    <input type="url" id="github-link" name="github" placeholder="https://github.com/username/project">
+                </div>
+                
+                <div class="form-group">
+                    <label for="live-demo">Live Demo URL</label>
+                    <input type="url" id="live-demo" name="demo" placeholder="https://project-demo.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="documentation">Documentation Link</label>
+                    <input type="url" id="documentation" name="docs" placeholder="https://docs.project.com">
+                </div>
+            </div>
+
+            <!-- Project Features -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-star"></i>
+                    <h2>Key Features</h2>
+                </div>
+                
+                <div class="features-list" id="features-list">
+                    <div class="feature-item">
+                        <input type="text" name="features[]" placeholder="Enter a key feature">
+                        <button type="button" class="btn-icon" onclick="addFeatureField()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screenshots & Media -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-images"></i>
+                    <h2>Screenshots & Media</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label>Screenshot URLs (one per line)</label>
+                    <textarea name="screenshots" placeholder="https://example.com/screenshot1.png&#10;https://example.com/screenshot2.png"></textarea>
+                    <div class="form-hint">Enter one image URL per line</div>
+                </div>
+                
+                <div class="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop screenshots or click to upload</p>
+                    <p class="form-hint">Alternatively, use the textarea above to provide image URLs</p>
+                </div>
+            </div>
+
+            <!-- Team & Contributors -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-users"></i>
+                    <h2>Team & Contributors</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="team-members">Team Members</label>
+                    <input type="text" id="team-members" name="team" placeholder="John Doe, Jane Smith">
+                    <div class="form-hint">Separate names with commas</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contributors">GitHub Contributors</label>
+                    <input type="text" id="contributors" name="contributors" placeholder="githubuser1, githubuser2">
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h2>Project Timeline</h2>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="date" id="start-date" name="start_date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="end-date">End Date</label>
+                        <input type="date" id="end-date" name="end_date">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Buttons -->
+            <div class="form-buttons">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Project
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="saveAsDraft()">
+                    <i class="fas fa-save"></i> Save as Draft
+                </button>
+                <a href="/projects" class="btn btn-cancel">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>ProjectSphere © 2024 | Add your projects to build an impressive portfolio</p>
+    </div>
+
+    <script>
+        let technologies = [];
+        let featureCount = 1;
+
+        function addTechnology() {
+            const input = document.getElementById('tech-input');
+            const tech = input.value.trim();
+            
+            if (tech && !technologies.includes(tech)) {
+                technologies.push(tech);
+                updateTechTags();
+                input.value = '';
+            }
+        }
+
+        function updateTechTags() {
+            const container = document.getElementById('tech-tags-container');
+            const hiddenInput = document.getElementById('technologies');
+            
+            container.innerHTML = '';
+            technologies.forEach((tech, index) => {
+                const tag = document.createElement('div');
+                tag.className = 'tech-tag';
+                tag.innerHTML = `
+                    ${tech}
+                    <i class="fas fa-times" onclick="removeTechnology(${index})"></i>
+                `;
+                container.appendChild(tag);
+            });
+            
+            hiddenInput.value = JSON.stringify(technologies);
+        }
+
+        function removeTechnology(index) {
+            technologies.splice(index, 1);
+            updateTechTags();
+        }
+
+        function addFeatureField() {
+            const container = document.getElementById('features-list');
+            featureCount++;
+            
+            const div = document.createElement('div');
+            div.className = 'feature-item';
+            div.innerHTML = `
+                <input type="text" name="features[]" placeholder="Enter key feature #${featureCount}">
+                <button type="button" class="btn-icon" onclick="removeFeatureField(this)">
+                    <i class="fas fa-minus"></i>
+                </button>
+            `;
+            container.appendChild(div);
+        }
+
+        function removeFeatureField(button) {
+            if (document.querySelectorAll('.feature-item').length > 1) {
+                button.parentElement.remove();
+            }
+        }
+
+        function saveAsDraft() {
+            alert('Project saved as draft! You can continue editing later.');
+            // Here you would typically make an AJAX call to save as draft
+        }
+
+        // Set today's date as default for start date
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('start-date').value = today;
+        });
+    </script>
+</body>
+</html>

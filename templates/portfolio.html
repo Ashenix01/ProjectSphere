@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet" href="{{url_for('static', filename='CSS/style.css')}}">
+<script src="javascript.js"></script>
+<script src="https://kit.fontawesome.com/d2d116b67f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="header">
+        <div class="containers">
+            <nav>
+                <img src="{{url_for('static', filename='images/ChatGPT Image Jul 21, 2025, 10_16_22 PM (2).png')}}" alt="logo" class="logo">
+                <ul id="sidemenu">
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contacts">Contacts</a></li>
+                    <a><i class="fa-solid fa-times" onclick="closemenu()" id="cross"></i></a>
+                </ul>
+                <a><i class="fa-solid fa-bars" onclick="openmenu()" id="hamburger"></i></a>
+            </nav>
+            <div class="header-text">
+                <p>UI/UX Designer</p>
+                <h1>Hi, I'm <span>Ashish</span> <br>Chauhan From India</h1>
+            </div>
+        </div>
+    </div>
+    <!---------about---------->
+    <div id="about">
+        <div class="containers">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="{{url_for('static', filename='images/user.png')}}" alt="">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-titles">About Me</h1>
+                    <p id="intro">I'm a passionate UI/UX Designer with a strong focus on creating intuitive, user-centered designs that not only look great but also solve real problems. I combine creative thinking with a deep understanding of user behavior to design digital experiences that are engaging, accessible, and efficient.</p>
+                    <div class="tab-titles"> <!----- bydefault div jo hota hai column mein lagta hai jo bhi elements upar likhe honge unke container area k baad -->
+                        <p class="tab-links active-link" onclick="opentab('Skills')">Skills</p>  <!------class="class1 class2 class3"----->
+                        <p class="tab-links" onclick="opentab('Experience')">Experience</p>
+                        <p class="tab-links" onclick="opentab('Education')">Education</p>
+                    </div>
+                    <div class="tab-contents active-tab" id="Skills" >  <!---hum ek function create karne wale hai opentab naam ka jispar click karte hi tab khulega-->
+                        <ul>
+                            <li><span>UI/UX</span><br>Designing Web/App Interfaces</li>
+                            <li><span>Web Developer</span><br>Web App Development</li>
+                            <li><span>App Development</span><br>Building Android/iOS applications </li>
+                        </ul>
+                    </div> 
+                    <div class="tab-contents" id="Experience" >
+                        <ul>
+                            <li><span>2021-Current</span><br>UI/UX Design Training at KNIT</li>
+                            <li><span>2019-2021</span><br>Team member at StarApp LLC.</li>
+                            <li><span>2017-2019</span><br>Internship at ekart eCommerce.</li>
+                        </ul>
+                    </div>
+                    <div class="tab-contents" id="Education" >
+                        <ul>
+                            <li><span>2025</span><br>UI/UX Design Training at KNIT</li>
+                            <li><span>2024</span><br>B.Tech(IT) from KNIT, Sultanpur</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-----------My Services------------>
+    <div id="services">
+        <div class="containers">
+            <h1 class="sub-titles">My Services</h1>
+            <div class="services-list">
+                <div>
+                    <i class="fa-solid fa-code"></i>
+                    <h2>Web Design</h2>
+                    <p>We create responsive and visually appealing websites. Our designs ensure a smooth user experience across all devices.
+                    </p>
+                    <a href="#">Learn More</a>
+                </div>
+                <div>
+                    <i class="fa-solid fa-crop-simple"></i>
+                    <h2>UI/UX Design</h2>
+                    <p>We create responsive and visually appealing websites. Our designs ensure a smooth user experience across all devices.
+                    </p>
+                    <a href="#">Learn More</a>
+                </div>
+                <div>
+                    <i class="fa-brands fa-app-store-ios"></i>
+                    <h2>App Design</h2>
+                    <p>We craft intuitive and user-friendly mobile app interfaces. Our designs focus on performance, usability, and seamless navigation.</p>
+                    <a href="#">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-------------------Portfolio------------------>
+    <div id="portfolio">
+        <div class="containers">
+            <h1 class="sub-titles">My Work</h1>
+            <div class="work-list">
+                <div class="work">
+                    
+                    <img src="{{url_for('static', filename='images/work-1.png')}}" alt="">
+                   <div class="layer">
+                        <h3>Social Media App</h3>
+                        <p>The app connects you to the talented people around the world.
+                        Download it from play store.
+                        </p>
+                        <a href="https://play.google.com/store/apps/details?id=com.whatsapp&hl=en_IN" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>  
+                </div>
+                <div class="work">
+                    <img src="{{url_for('static', filename='images/work-2.png')}}" alt="">
+                    <div class="layer">
+                        <h3>Music App</h3>
+                        <p>Discover and connect with talented musicians from around the world.
+                        Stream music, collaborate with artists. 
+                        Download it from play store.
+                        </p>
+                        <a href="https://play.google.com/store/apps/details?id=com.spotify.music&hl=en_IN" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work">
+                    <img src="{{url_for('static', filename='images/work-3.png')}}" alt="">
+                    <div class="layer">
+                        <h3>Online Shopping App</h3>
+                        <p>The app connects you to the talented people around the world.
+                        Download it from play store.
+                        </p>
+                        <a href="https://play.google.com/store/apps/details?id=com.flipkart.android&hl=en_IN" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="btn">See More</a>
+        </div>
+    </div>
+    <div id="contacts">
+        <div class="containers">
+            <div class="row">
+                <div class="contacts-left">
+                    <h1 class="sub-titles">Contact Me</h1>
+                    <p><i class="fa-solid fa-paper-plane"></i>ashish.24616@knit.ac.in</p>
+                    <p><i class="fa-solid fa-square-phone"></i>9140095472</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://www.twitter.com/" target="_blank"><i class="fa-brands fa-twitter-square"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>   
+                    </div>
+                    <!----------main ab yaha downloadable link create karung jispar click karte hi koi document ya file jo bhi main chahunga download hone lag jayega----------->
+                    <!------------Local paths (D:\...) don't work on the web: Browsers can't access files directly from your local drive for security reasons.
+                    download works only with URLs that point to publicly accessible files (e.g., /files/file.mp4 or https://example.com/file.mp4).-->
+                    <a href="{{url_for('static', filename='assets/my-cv.pdf')}}" download class="btn btn2">Download CV</a>
+
+                </div>
+                <div class="contacts-right">
+                    <form name="submit-to-google-sheet">
+                        <input type="text" name="Name" placeholder="Your Name">
+                        <input type="email" name="Email" placeholder="Your Email" required> <!--required ---se warning message aayega bhara nahi hoga to,, aage proceed hi nahi hoga ,, ek hota hai ki form submit kartne k baad page wapas reload hota hai wo hoga hi nahi ye filled nahi hoga to -->
+                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+                        <button type="submit" class="btn btn2 submit">Submit</button> <!---ye importand iss liye hai ki btn2 ko inline-block kar rakha hai-->
+                    </form>
+                    <span id="msg"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-----100% width pure body ka le copyright div isliye------>
+    <div class="copyright">
+    <p>Copyright &copy; Ashish, Made with <i class="fa-solid fa-heart"></i> by Webdev LLC</p>
+    </div>
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbw7LZhQ-zYogY61xe_Gk27eINkg6WwtZf2RilJlVDa8c2MLOgFQOZ9ns5lTAMxDEHFlEg/exec'
+    const form = document.forms['submit-to-google-sheet']
+    const msg=document.getElementById("msg");
+
+    form.addEventListener('submit', e => {
+        e.preventDefault()
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response => {
+            msg.innerHTML="Message Sent Successfully!!!!!!!"
+            setTimeout(function(){
+                msg.innerHTML=""
+            }, 5000);
+            form.reset()
+        })
+        .catch(error => console.error('Error!', error.message))
+    })
+</script>
+<script>
+    var tablinks = document.getElementsByClassName("tab-links");
+    var tabcontents = document.getElementsByClassName("tab-contents");
+
+    function opentab(tabname){
+        // it will remove active-link from all list of classes that come under the class tab-links one by one 
+        for (let tablink of tablinks) {
+            tablink.classList.remove("active-link");
+        }
+        // it will remove active-tab from all list of classes that come under the class tab-contents one by one 
+        for (let tabcontent of tabcontents) {
+            tabcontent.classList.remove("active-tab");
+        }
+        // Add active class to the clicked tab link
+        event.currentTarget.classList.add("active-link");
+        // Show the content
+        document.getElementById(tabname).classList.add("active-tab");
+    }
+
+
+    window.onload = function () {
+        var sidemenu = document.getElementById("sidemenu");
+        var hamburger=document.getElementById("hamburger");
+        window.openmenu = function () {
+            sidemenu.style.right = "0";
+            hamburger.style.display="none";
+        }
+
+        window.closemenu = function () {
+            sidemenu.style.right = "-200px";
+            hamburger.style.display="block";
+        }
+    }
+
+</script>
+</body>
+</html>

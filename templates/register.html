@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ProjectSphere | Register</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #218cd8; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        h3 {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+        
+        .message {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-left: 4px solid #f44336;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        .textbox {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .textbox:focus {
+            border-color: #2196f3;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option label, .checkbox-option label {
+            margin-bottom: 0;
+            margin-left: 5px;
+            font-weight: normal;
+        }
+        
+        .select-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        
+        select {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: white;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus {
+            border-color: #2196f3;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+        
+        input[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        input[type="submit"]:hover {
+            background-color: #1976d2;
+        }
+        
+        .requirements {
+            background-color: #fff3e0;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .requirements h4 {
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .requirements ul {
+            padding-left: 20px;
+        }
+        
+        .requirements li {
+            margin-bottom: 5px;
+        }
+        
+        /* Validation states */
+        .valid {
+            border-color: #4caf50 !important;
+        }
+        
+        .invalid {
+            border-color: #f44336 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ProjectSphere</h1>
+        <h3>Register Here</h3>
+
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <form action="/perform_registration" method="post" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="Name" name="user_ka_name" class="textbox" placeholder="Enter your full name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="Password" name="user_ka_password" class="textbox" placeholder="Create a password" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="text" id="email" name="user_ka_email" class="textbox" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="phone" name="user_ka_phone" class="textbox" placeholder="Enter 10-digit phone number" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Sex</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="Male" name="Sex" value="Male">
+                        <label for="Male">Male</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="Female" name="Sex" value="Female">
+                        <label for="Female">Female</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <div class="select-group">
+                    <select name="Day" id="Day" required>
+                        <option value="" selected disabled>Day</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+                        <option>9</option>
+                        <option>10</option>
+                        <option>11</option>
+                        <option>12</option>
+                        <option>13</option>
+                        <option>14</option>
+                        <option>15</option>
+                        <option>16</option>
+                        <option>17</option>
+                        <option>18</option>
+                        <option>19</option>
+                        <option>20</option>
+                        <option>21</option>
+                        <option>22</option>
+                        <option>23</option>
+                        <option>24</option>
+                        <option>25</option>
+                        <option>26</option>
+                        <option>27</option>
+                        <option>28</option>
+                        <option>29</option>
+                        <option>30</option>
+                        <option>31</option>
+                    </select>
+                    <select name="Month" id="Month" required>
+                        <option value="" selected disabled>Month</option>
+                        <option>January</option>
+                        <option>February</option>
+                        <option>March</option>
+                        <option>April</option>
+                        <option>May</option>
+                        <option>June</option>
+                        <option>July</option>
+                        <option>August</option>
+                        <option>September</option>
+                        <option>October</option>
+                        <option>November</option>
+                        <option>December</option>
+                    </select>
+                    <select name="Year" id="year" required>
+                        <option value="" selected disabled>Year</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Languages Known</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-option">
+                        <input type="checkbox" name="languages_known" value="English" id="English">
+                        <label for="English">English</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" name="languages_known" value="Telugu" id="Telugu">
+                        <label for="Telugu">Telugu</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" name="languages_known" value="Tamil" id="Tamil">
+                        <label for="Tamil">Tamil</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" name="languages_known" value="Hindi" id="Hindi">
+                        <label for="Hindi">Hindi</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" name="languages_known" value="Bengali" id="Bengali">
+                        <label for="Bengali">Bengali</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" name="languages_known" value="Gujarati" id="Gujarati">
+                        <label for="Gujarati">Gujarati</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Address</label>
+                <input type="text" name="user_ka_address" class="textbox" placeholder="Enter your address">
+            </div>
+
+            <input type="submit" value="Register">
+        </form>
+
+        <div class="requirements">
+            <h4>Registration Requirements:</h4>
+            <ul>
+                <li>Name: No numbers allowed</li>
+                <li>Password: Minimum 4 characters</li>
+                <li>Email: Must be from gmail.com, yahoo.com, or knit.ac.in</li>
+                <li>Phone: Exactly 10 digits</li>
+                <li>All fields except address are required</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const yearSelect = document.getElementById("year");
+        const currentYear = new Date().getFullYear();
+
+        for (let year = 1900; year <= currentYear; year++) {
+            let option = document.createElement("option");
+            option.value = year;
+            option.textContent = year;
+            yearSelect.appendChild(option);
+        }
+    </script>
+    <script>
+        function validateForm() {
+            // Validate NAME (no numbers allowed)
+            var nameInput = document.getElementById("Name");
+            var nameValue = nameInput.value;
+            if (/[0-9]/.test(nameValue)) {
+                alert("Invalid Name! Remove numbers");
+                nameInput.value = ""; //input box ko hi khali kar diya
+                return false;
+            }
+
+            // Validate PASSWORD (min length 4)
+            var passwordInput = document.getElementById("Password");
+            var passwordValue = passwordInput.value;
+            if (passwordValue.length <= 3) {
+                alert("Password too small");
+                passwordInput.value = "";
+                return false;
+            }
+
+            // Validate EMAIL
+            var emailInput = document.getElementById("email");
+            var emailValue = emailInput.value;
+            if (!isValidEmail(emailValue)) {
+                alert("Invalid email address");
+                emailInput.value = "";
+                return false;
+            }
+
+            // Validate PHONE
+            var phoneInput = document.getElementById("phone");
+            var phoneValue = phoneInput.value;
+            //if (!/^\d{10}$/.test(phoneValue))
+            if (phoneValue.length !== 10 || isNaN(phoneValue)) {
+                alert("Invalid phone number! Must be 10 digits");
+                phoneInput.value = "";
+                return false;
+            }
+
+            return true;
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[A-Za-z0-9._%+-]+@(gmail\.com|yahoo\.com|knit\.ac\.in)$/i;
+            return emailRegex.test(email);
+        }
+    </script>
+</body>
+</html>
